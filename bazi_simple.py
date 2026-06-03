@@ -85,6 +85,8 @@ class bazi_dayun():
             lunar = Lunar.fromYmdHms(self.year, month_, self.day, self.hour, self.minute, 0)
 
         ba = lunar.getEightChar()
+        # 流派1：23:00-23:59 的晚子时，日柱按次日计算（非默认流派2的当日）
+        ba.setSect(1)
         gans: Gans = Gans(year=ba.getYearGan(), month=ba.getMonthGan(), day=ba.getDayGan(), time=ba.getTimeGan())
         zhis = Zhis(year=ba.getYearZhi(), month=ba.getMonthZhi(), day=ba.getDayZhi(), time=ba.getTimeZhi())
         self.bazi = ba
